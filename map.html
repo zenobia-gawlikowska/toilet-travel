@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Toilet map of the world</title>
+<meta name="claude:search" content="A world map of toilet rules. Choose a question, such as whether to flush or bin used paper, and countries are coloured and patterned by the answer. Uses a palette and patterns that work for every kind of colour blindness. Pick a country for its details.">
+<meta name="description" content="A colour-blind friendly world map: where to flush or bin toilet paper, where to expect squat toilets, and more.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3aaa4'/%3E%3Cpath d='M6 4h8v12h13q-1 8-8 9v4H9v-6q-3-3-3-7z' fill='%23fff' stroke='%23261317' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="mapPage">
+<nav class="band scroll" aria-label="Sections"><b>Toilet Travel</b><a href="index.html">Compare countries</a><a href="map.html" aria-current="page">World map</a><a href="index.html#types">Toilet types</a><a href="index.html#japan">Japan</a><a href="index.html#china">China</a></nav>
+<main>
+<section class="band pink">
+  <h1 id="title">Where can you flush the paper?</h1>
+  <div class="mapBar">
+    <div><label for="topic">Show</label><select id="topic"></select></div>
+    <div><label for="view">Zoom to</label><select id="view"></select></div>
+  </div>
+  <div class="sheet">
+    <ul id="legend" class="legend"></ul>
+    <div id="map"></div>
+    <div id="tip" hidden></div>
+  </div>
+  <div id="info" class="info" aria-live="polite"></div>
+</section>
+<section class="band white">
+  <h2>The same map as a list</h2>
+  <div id="list" class="groups"></div>
+  <p class="small">* General knowledge. No source was found for this value. Each country gets one answer, but rules can differ between regions and buildings.</p>
+  <p class="small">The colours go from light to dark, so they stay distinct with red, green or blue colour blindness and in black and white. Stripes and dots repeat the same information. Borders are from Natural Earth and show no position on disputed areas.</p>
+</section>
+</main>
+<footer class="band"><p><a href="index.html">Compare two countries and get your list of precautions.</a></p></footer>
+<script src="data.js"></script>
+<script src="map-data.js"></script>
+<script src="map.js"></script>
+</body>
+</html>

@@ -1,10 +1,5 @@
 {
 const $ = id => document.getElementById(id), byId = Object.fromEntries(COUNTRIES.map(c => [c.id, c]));
-const LABEL = {
-  paper:{F:'Flush it',M:'Depends',B:'Bin it'}, type:{S:'Sit-down',X:'Both kinds',Q:'Mostly squat'},
-  clean:{P:'Paper',X:'Paper and water',W:'Mainly water'}, supply:{Y:'Usually',M:'Not always',N:'Rarely'},
-  seat:{Y:'Seat fitted',N:'Seat often missing'}, pay:{F:'Mostly free',S:'Sometimes paid',P:'Often paid'}
-};
 const RULE = {
   paper:{
     B:['Put used paper in the bin, not the toilet','Paper can block the drain. Fold it, drop it in the bin beside the toilet and close the lid.'],

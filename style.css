@@ -50,3 +50,18 @@ footer.band{background:var(--floor);color:#fff;padding-block:26px}footer p{margi
 @media(max-width:900px){.kinds,.feature,#cfeat{grid-template-columns:1fr 1fr}.panel{grid-template-columns:1fr}.stand{grid-template-columns:1fr 1fr}.types{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
 @media(max-width:620px){.pick{grid-template-columns:auto 1fr}#swap{grid-column:2}.two,.stand,.types,.feature,#cfeat,#srcList,#photoList{grid-template-columns:1fr;columns:1}.filters{grid-template-columns:1fr 1fr}.filters div:first-child{grid-column:1/-1}.w{display:none}.hero{background-size:42px 42px}td,th{padding-inline:4px;font-size:15px}.scenes figcaption{font-size:16px}svg text{font-size:17px}}
 @media print{:root{color-scheme:light}nav,.pick,#types,#japan,#china,.kinds,#result>h3,#result>.small,#pipes,#countries,#sources,footer{display:none!important}.band{padding:12px 0}body{font-size:11pt}.changes li{break-inside:avoid;padding:8px 0}aside{border:1px solid}#print{display:none}}
+
+/* World map. The sheet stays white in both themes so the tested palette never changes. */
+nav [aria-current]{text-decoration:underline;text-underline-offset:5px}
+.mapBar{display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:14px;margin-bottom:16px}
+.sheet{position:relative;background:#fff;color:#261317;border-radius:14px;padding:16px}
+#map svg{max-height:72vh}
+.land{stroke:#261317;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer}.other{fill:#fff;stroke:#8a8286;stroke-width:.6;vector-effect:non-scaling-stroke}
+.land.dark{stroke:#fff;stroke-width:1.1}.dot,.dot.dark{stroke-width:1.5}.land:hover{stroke-width:2.4}.land.on,.land:focus-visible{stroke-width:2.8;stroke:#000;outline:none}.land.dark.on,.land.dark:focus-visible{stroke:#fbc531}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 10px;padding:0;font-weight:600}.legend li{display:flex;align-items:center;gap:8px}.legend svg{width:34px;flex:none}.legend rect{stroke:#261317;stroke-width:1.2}.legend .none{stroke:#8a8286}
+#tip{position:absolute;pointer-events:none;background:#261317;color:#fff;font-weight:600;font-size:15px;padding:5px 11px;border-radius:7px;white-space:nowrap;z-index:2}
+.info{margin-top:22px;min-height:60px}.info h2{margin-bottom:12px}.info dl{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 20px;margin:0 0 14px}.info dt{font-size:15px}.info dd{margin:0;font-weight:700;font-size:18px;line-height:1.25}.info div div,.info dl>div{border-top:2px solid var(--ink);padding-top:8px}.info .now{border-top-width:7px;padding-top:3px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px 48px;margin-bottom:22px}
+@media(max-width:900px){.info dl{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.info dl,.mapBar{grid-template-columns:1fr 1fr}.sheet{padding:10px}}
+@media print{.mapPage .band{display:block!important}.mapPage nav,.mapPage .mapBar{display:none!important}}

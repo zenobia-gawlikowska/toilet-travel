@@ -183,6 +183,13 @@ const COUNTRIES = [
     notes:r[11].split('|').filter(Boolean).map(n => n[0]==='~' ? {t:n.slice(1),sourced:false} : {t:n,sourced:true})};
 });
 
+/* Words for the codes above, shared by the comparison and the map. */
+const LABEL = {
+  paper:{F:'Flush it',M:'Depends',B:'Bin it'}, type:{S:'Sit-down',X:'Both kinds',Q:'Mostly squat'},
+  clean:{P:'Paper',X:'Paper and water',W:'Mainly water'}, supply:{Y:'Usually',M:'Not always',N:'Rarely'},
+  seat:{Y:'Seat fitted',N:'Seat often missing'}, pay:{F:'Mostly free',S:'Sometimes paid',P:'Often paid'}
+};
+
 /* Only figures we found. status: "standard" = plumbing standard as reported, "claim" = repeated online, unconfirmed. */
 const PIPES = {
   GB:{mm:110,status:'standard',src:'soil',text:'110 mm outside, sold as "4 inch"'},

@@ -4,6 +4,8 @@ A guide to the world's toilets for travellers. Pick your home country and your d
 
 It also has photos and cut-away drawings of toilet types, and explains the special functions of Japanese and Chinese toilets.
 
+`map.html` shows the same data on a world map. Its colours are ordered from light to dark and repeated as patterns, so it works for every kind of colour blindness. Borders are from Natural Earth (public domain).
+
 ## Run it
 
 Open `index.html` in a browser. There is no build step, server or database.
