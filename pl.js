@@ -1,6 +1,7 @@
 /* Polish. PL: English text -> Polish text. PL_PAGE: fixed page text, by its data-t name. */
 const PL = {
 'Toilet Travel':'Toilet Travel: toalety świata','Toilet map of the world':'Mapa toalet świata','Sections':'Sekcje','Country name':'Nazwa kraju',
+'Back to the map':'Wróć do mapy','{c}. Details are below the map.':'{c}. Szczegóły są pod mapą.',
 'Dark mode':'Tryb ciemny','Light mode':'Tryb jasny',
 // labels
 'Flush it':'Do toalety','Depends':'To zależy','Bin it':'Do kosza','Sit-down':'Siedząca','Both kinds':'Oba rodzaje','Mostly squat':'Głównie kucana',
@@ -130,6 +131,7 @@ const PL = {
 };
 
 const PL_PAGE = {
+skip:'Przejdź do treści',skipMap:'Pomiń mapę i przejdź do listy',caption:'Zwyczaje toaletowe w poszczególnych krajach',
 navCompare:'Porównaj',navMap:'Mapa świata',navTypes:'Rodzaje toalet',navJapan:'Japonia',navChina:'Chiny',navPipes:'Rury',navAll:'Wszystkie kraje',navSources:'Źródła',
 h1:'Poznaj toaletę, zanim wyjedziesz',from:'Twój kraj',swap:'Zamień',to:'Cel podróży',
 types:'Osiem toalet, które możesz spotkać',stand:'Czy mogę na niej stanąć?',standYes:'<strong>Na kucanej: tak.</strong> Postaw stopy na karbowanych podstawkach, twarzą do osłony, i trzymaj się blisko przodu. Najpierw opróżnij tylne kieszenie.',

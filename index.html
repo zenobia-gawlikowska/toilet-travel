@@ -13,9 +13,10 @@
 <script src="site.js"></script>
 </head>
 <body>
-<div class="band top"><b>Toilet Travel</b><nav class="scroll" aria-label="Sections"><a data-t="navCompare" href="#compare">Compare</a><a data-t="navMap" href="map.html">World map</a><a data-t="navTypes" href="#types">Toilet types</a><a data-t="navJapan" href="#japan">Japan</a><a data-t="navChina" href="#china">China</a><a data-t="navPipes" href="#pipes">Pipes</a><a data-t="navAll" href="#countries">All countries</a><a data-t="navSources" href="#sources">Sources</a></nav><div class="switches"><button type="button" id="lang">Polski</button><button type="button" id="theme">Dark mode</button></div></div>
+<header class="band top"><a class="skip" href="#main" data-t="skip">Skip to main content</a><b lang="en">Toilet Travel</b><nav class="scroll" aria-label="Sections"><a data-t="navCompare" href="#compare">Compare</a><a data-t="navMap" href="map.html">World map</a><a data-t="navTypes" href="#types">Toilet types</a><a data-t="navJapan" href="#japan">Japan</a><a data-t="navChina" href="#china">China</a><a data-t="navPipes" href="#pipes">Pipes</a><a data-t="navAll" href="#countries">All countries</a><a data-t="navSources" href="#sources">Sources</a></nav><div class="switches"><button type="button" id="lang">Polski</button><button type="button" id="theme">Dark mode</button></div></header>
 
-<header class="band hero" id="compare">
+<main id="main" tabindex="-1">
+<div class="band hero" id="compare">
   <h1 data-t="h1">Know the toilet before you go</h1>
   <form id="pick" class="pick">
     <label data-t="from" for="from">Home</label><select id="from"></select>
@@ -23,10 +24,9 @@
     <label data-t="to" for="to">Going to</label><select id="to"></select>
   </form>
   <div class="scenes"><figure><div id="sceneA"></div><figcaption id="capA"></figcaption></figure><figure><div id="sceneB"></div><figcaption id="capB"></figcaption></figure></div>
-</header>
-
-<main>
-<section class="band white" id="result" aria-live="polite"><noscript>This guide needs JavaScript to compare countries.</noscript></section>
+</div>
+<p id="said" class="sr" role="status"></p>
+<section class="band white" id="result"><noscript>This guide needs JavaScript to compare countries.</noscript></section>
 
 <section class="band pink" id="types">
   <h2 data-t="types">Eight toilets you will meet</h2>
@@ -45,13 +45,13 @@
 <section class="band white" id="japan">
   <h2 data-t="japan">Japan: the toilet with a control panel</h2>
   <div class="panel"><div id="jpanel"></div>
-    <div><p data-t="japanP" class="sum">These are the buttons on the panel in the photo. Makers arrange them differently, but the words stay the same.</p><div class="keys" id="jkeys"></div></div></div>
+    <div><p data-t="japanP" class="sum">These are the buttons on the panel in the photo. Makers arrange them differently, but the words stay the same.</p><dl class="keys" id="jkeys"></dl></div></div>
   <div class="feature" id="jfeat"></div>
 </section>
 <section class="band pink" id="china">
   <h2 data-t="china">China: from squat toilets to voice control</h2>
   <div class="panel"><div id="cphoto"></div>
-    <div><p data-t="chinaP" class="sum">Most public toilets are squat toilets. Newer hotels and homes may have a smart toilet with these labels.</p><div class="keys" id="ckeys"></div></div></div>
+    <div><p data-t="chinaP" class="sum">Most public toilets are squat toilets. Newer hotels and homes may have a smart toilet with these labels.</p><dl class="keys" id="ckeys"></dl></div></div>
   <div class="feature" id="cfeat"></div>
 </section>
 
@@ -73,7 +73,7 @@
     <div><label data-t="toilet" for="ft">Toilet</label><select id="ft"><option value="" data-t="any2">Any</option><option data-t="S" value="S">Sit-down</option><option data-t="X" value="X">Both kinds</option><option data-t="Q" value="Q">Mostly squat</option></select></div>
   </div>
   <p id="count" role="status"></p>
-  <table><thead><tr><th data-t="thCountry">Country</th><th data-t="thPaper">Used paper</th><th data-t="thToilet">Toilet</th><th data-t="thClean" class="w">Cleaning</th><th data-t="thSupply" class="w">Paper supplied</th><th data-t="thCost" class="w">Cost</th></tr></thead><tbody id="rows"></tbody></table>
+  <table><caption class="sr" data-t="caption">Toilet customs in each country</caption><thead><tr><th scope="col" data-t="thCountry">Country</th><th scope="col" data-t="thPaper">Used paper</th><th scope="col" data-t="thToilet">Toilet</th><th scope="col" data-t="thClean" class="w">Cleaning</th><th scope="col" data-t="thSupply" class="w">Paper supplied</th><th scope="col" data-t="thCost" class="w">Cost</th></tr></thead><tbody id="rows"></tbody></table>
   <p data-t="star" class="small">* General knowledge. No source was found for this value.</p>
 </section>
 

@@ -67,6 +67,7 @@ function scene(c){
   return `<svg viewBox="0 20 400 280" role="img" aria-label="${T('{c}: {t} toilet, used paper: {p}', {c:c.name, t:LABEL.type[t].toLowerCase(), p:LABEL.paper[b].toLowerCase()})}">${o.join('')}</svg>`;
 }
 
+let ready = false; // the short summary is announced on changes, not on page load
 function compare(){
   const a = byId[$('from').value], b = byId[$('to').value];
   $('sceneA').innerHTML = scene(a); $('sceneB').innerHTML = scene(b);
@@ -93,14 +94,16 @@ function compare(){
   <h3>${T('Toilets you may meet in {c}', at)}</h3>
   <div class="kinds">${KINDS[b.id].split(' ').map(x => { const [k,o] = x.split(':'); return `<article>${photo(k)}<h4>${KIND_NAMES[k]}</h4><p>${OFTEN[o]}</p></article>`; }).join('')}</div>
   <p class="small">${T('Photos show each type of toilet. They were not all taken in {c}. How common each type is comes partly from general knowledge.', at)}${b.id==='JP'?` <a href="#japan">${T('See what the Japanese buttons do.')}</a>`:b.id==='CN'?` <a href="#china">${T('See what the Chinese buttons do.')}</a>`:''}</p>
-  <div class="cols"><div>${n ? `<ol class="changes">${list.join('')}</ol>` : ''}
+  <div class="cols"><div>${n ? `<ol class="changes" role="list">${list.join('')}</ol>` : ''}
     ${b.notes.length ? `<h3 style="margin-top:26px">${T('Good to know in {c}', at)}</h3><ul>${b.notes.map(x => `<li>${x.t}${uns(x.sourced)}</li>`).join('')}</ul>` : ''}
     ${same.length ? `<h3 style="margin-top:26px">${T(a === b ? 'The local rules' : 'Same as home')}</h3><ul>${same.map(k => `<li>${RULE[k][b[k].v][0]}${uns(b[k].sourced)}</li>`).join('')}</ul>` : ''}</div>
   <aside><h3>${T('Pack')}</h3><ul>${pack.map(x => `<li>${T(x)}</li>`).join('')}</ul>
     <h3>${T('Pipe size')}</h3><p>${p ? p.text[0].toUpperCase() + p.text.slice(1) + '.' : T('No reliable figure found.')}</p>
     <h3>${T('Evidence')}</h3><p>${T('{n} of {m} basics are sourced for {c}.', {n:got, m:all.length, c:b.name})}${got < 3 ? ' ' + T('Treat this entry as a starting point.') : ''}</p>
-    ${b.src.length ? `<ul class="small">${b.src.map(s => `<li><a href="${SOURCES[s][1]}">${SOURCES[s][0]}</a></li>`).join('')}</ul>` : ''}
+    ${b.src.length ? `<ul class="small">${b.src.map(s => `<li>${cite(s)}</li>`).join('')}</ul>` : ''}
     <button type="button" id="print">${T('Print this list')}</button></aside></div>`;
+  if (ready) $('said').textContent = `${head}. ${T(a === b ? 'Choose a different destination to compare. These are the local rules.' : sum)}`;
+  ready = true;
   if (window !== top) $('print').hidden = true; // print is blocked inside frames
   $('print').onclick = () => print();
   try { localStorage.setItem('toilet-travel', a.id + b.id); } catch {}
@@ -134,8 +137,8 @@ $('typeList').innerHTML = tr(TYPES).map((t,i) => `<article>${photo(['washdown','
 $('signPhoto').innerHTML = photo('sign');
 
 /* Japan and China */
-const src = s => `<span class="small">${T('Source')}: ${s.split(' ').map(k => `<a href="${SOURCES[k][1]}">${SOURCES[k][0]}</a>`).join('; ')}</span>`;
-const keys = (l, r) => tr(r).map(k => `<div><b lang="${l}">${k[0]}</b><span><strong>${k[1]}</strong> ${k[2]}</span></div>`).join('');
+const src = s => `<span class="small">${T('Source')}: ${s.split(' ').map(k => cite(k)).join('; ')}</span>`;
+const keys = (l, r) => tr(r).map(k => `<div><dt lang="${l}">${k[0]}</dt><dd><strong>${k[1]}</strong> ${k[2].replace(/[\u3040-\u30ff\u4e00-\u9fff]+/g, `<span lang="${l}">$&</span>`)}</dd></div>`).join('');
 const feats = r => tr(r).map(f => `<article>${f[3] ? photo(f[3]) : ''}<h3>${f[0]}</h3><p>${f[1]}</p>${f[2] ? src(f[2]) : uns(false)}</article>`).join('');
 $('jpanel').innerHTML = photo('jpanel') + src('jpcoto jpfun jpmanners');
 $('jkeys').innerHTML = keys('ja', [
@@ -159,7 +162,7 @@ $('jfeat').innerHTML = feats([
   ['Glass walls that turn opaque','Two park toilets in Shibuya, Tokyo, are see-through until you lock the door. Check that the glass has clouded before you undress.','jptokyo']
 ]);
 $('cphoto').innerHTML = photo('csquat') + src('cnmoen cnbaidu');
-$('ckeys').innerHTML = keys('zh', [
+$('ckeys').innerHTML = keys('zh-Hans', [
   ['停止','Stop.','Ends washing or drying.'],
   ['冲水','Flush.','On some models one key does both: it stops the spray while washing and flushes when idle.'],
   ['臀洗','Rear wash.','Works only while you are seated.'],
@@ -182,14 +185,14 @@ $('pipeList').innerHTML = tr([[50,'50 mm','Greece, as repeated by travel sites. 
 
 /* Table */
 function table(){
-  const s = plain($('q').value.trim()), cell = (c,k) => LABEL[k][c[k].v] + (c[k].sourced ? '' : '*');
+  const s = plain($('q').value.trim()), cell = (c,k) => LABEL[k][c[k].v] + mark(c[k]);
   const r = COUNTRIES.filter(c => plain(c.name + ' ' + (c.en || '')).includes(s) && (!$('fp').value || c.paper.v === $('fp').value) && (!$('ft').value || c.type.v === $('ft').value));
   $('count').textContent = r.length ? `${r.length} ${T(plural(r.length, 'country', 'countries', 'countries '))}. ${T('Choose one to compare it with home.')}` : T('No country matches. Clear a filter or try another spelling.');
-  $('rows').innerHTML = r.map(c => `<tr><td><button type="button" data-id="${c.id}">${c.name}</button></td><td class="${c.paper.v}">${cell(c,'paper')}</td><td>${cell(c,'type')}</td>${['clean','supply','pay'].map(k => `<td class="w">${cell(c,k)}</td>`).join('')}</tr>`).join('');
+  $('rows').innerHTML = r.map(c => `<tr><th scope="row"><button type="button" data-id="${c.id}">${c.name}</button></th><td class="${c.paper.v}">${cell(c,'paper')}</td><td>${cell(c,'type')}</td>${['clean','supply','pay'].map(k => `<td class="w">${cell(c,k)}</td>`).join('')}</tr>`).join('');
 }
 $('q').oninput = $('fp').onchange = $('ft').onchange = table;
 $('rows').onclick = e => { const id = e.target.dataset.id; if (!id) return; $('to').value = id; compare(); $('compare').scrollIntoView(); $('to').focus({preventScroll:true}); };
-$('srcList').innerHTML = Object.values(SOURCES).map(s => `<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+$('srcList').innerHTML = Object.keys(SOURCES).map(k => `<li>${cite(k)}</li>`).join('');
 $('photoList').innerHTML = Object.entries(PHOTOS).map(([k,p]) => `<li>${esc(p[2])}: <a href="${p[1]}">${esc(p[0])}</a></li>`).join('');
 table(); compare();
 }

@@ -20,6 +20,10 @@ function tr(x){
 }
 /* Polish has three plural forms: 1 kraj, 2 kraje, 5 krajów. English uses the first two. */
 const plural = (n, one, few, many) => n === 1 ? one : LANG === 'en' ? few : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? few : many;
+/* The asterisk for unsourced values, with words for screen readers. */
+const mark = x => x.sourced ? '' : `<span aria-hidden="true">*</span><span class="sr">${T(' (unsourced)')}</span>`;
+/* A source link. Source titles are always in English. */
+const cite = k => `<a lang="en" href="${SOURCES[k][1]}">${SOURCES[k][0]}</a>`;
 const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
 
 function setup(){
@@ -38,7 +42,8 @@ function setup(){
 
   const lang = document.getElementById('lang'), theme = document.getElementById('theme'), root = document.documentElement, sys = matchMedia('(prefers-color-scheme: dark)');
   lang.textContent = LANG === 'pl' ? 'English' : 'Polski'; lang.lang = LANG === 'pl' ? 'en' : 'pl';
-  lang.onclick = () => { const l = lang.lang, u = new URL(location.href); store.set('lang', l); u.searchParams.set('lang', l); location.replace(u); };
+  lang.onclick = () => { const l = lang.lang, u = new URL(location.href); store.set('lang', l); u.searchParams.set('lang', l); if (/^#(main|asList)$/.test(u.hash)) u.hash = ''; /* skip links would take the focus */ try { sessionStorage.setItem('focus', 'lang'); } catch {} location.replace(u); };
+  try { if (sessionStorage.getItem('focus')) { sessionStorage.removeItem('focus'); lang.focus({preventScroll:true}); } } catch {} // keep keyboard users where they were
   const dark = () => (root.dataset.theme || (sys.matches ? 'dark' : 'light')) === 'dark';
   const name = () => theme.textContent = T(dark() ? 'Light mode' : 'Dark mode');
   theme.onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; store.set('theme', root.dataset.theme); name(); };
