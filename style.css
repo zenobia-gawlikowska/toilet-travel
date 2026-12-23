@@ -41,12 +41,12 @@ aside{background:var(--pink);border-radius:14px;padding:22px 24px}aside ul{margi
 .pipes{display:flex;flex-wrap:wrap;gap:26px 5vw;align-items:end}.pipes div{flex:1 1 190px;max-width:260px}
 .ring{display:block;border-radius:50%;border:7px solid #fff;background:#0b2a5c;margin-bottom:12px;box-sizing:content-box}
 .ring.claim{border-style:dashed}.pipes b{display:block;font-size:24px}
-.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:14px;margin-bottom:16px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-bottom:16px}
 table{width:100%;border-collapse:collapse}th{text-align:left;border-bottom:3px solid var(--ink);padding:8px}td{border-bottom:1px solid var(--line);padding:5px 8px}
 td button{border:0;padding:0;min-height:44px;text-align:left;text-decoration:underline;background:none}
 .B{color:light-dark(#b01224,#ff9d9d);font-weight:700}
 summary{cursor:pointer;font-weight:700;line-height:44px}#srcList{columns:2;font-size:15px;padding-left:18px}#srcList li{break-inside:avoid;margin-bottom:6px;overflow-wrap:anywhere}
 footer.band{background:var(--floor);color:#fff;padding-block:26px}footer p{margin:0}
 @media(max-width:900px){.kinds,.feature,#cfeat{grid-template-columns:1fr 1fr}.panel{grid-template-columns:1fr}.stand{grid-template-columns:1fr 1fr}.types{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
-@media(max-width:620px){.pick{grid-template-columns:auto 1fr}#swap{grid-column:2}.two,.stand,.types,.feature,#cfeat,#srcList,#photoList{grid-template-columns:1fr;columns:1}.filters{grid-template-columns:1fr 1fr}.w{display:none}.hero{background-size:42px 42px}td,th{padding-inline:4px;font-size:15px}.scenes figcaption{font-size:16px}svg text{font-size:17px}}
+@media(max-width:620px){.pick{grid-template-columns:auto 1fr}#swap{grid-column:2}.two,.stand,.types,.feature,#cfeat,#srcList,#photoList{grid-template-columns:1fr;columns:1}.filters{grid-template-columns:1fr 1fr}.filters div:first-child{grid-column:1/-1}.w{display:none}.hero{background-size:42px 42px}td,th{padding-inline:4px;font-size:15px}.scenes figcaption{font-size:16px}svg text{font-size:17px}}
 @media print{:root{color-scheme:light}nav,.pick,#types,#japan,#china,.kinds,#result>h3,#result>.small,#pipes,#countries,#sources,footer{display:none!important}.band{padding:12px 0}body{font-size:11pt}.changes li{break-inside:avoid;padding:8px 0}aside{border:1px solid}#print{display:none}}

@@ -111,10 +111,8 @@ function compare(){
 }
 
 /* Selects */
-const regions = [...new Set(COUNTRIES.map(c => c.region))];
-const opts = regions.map(r => `<optgroup label="${r}">${COUNTRIES.filter(c => c.region === r).sort((x,y) => x.name.localeCompare(y.name)).map(c => `<option value="${c.id}">${c.name}</option>`).join('')}</optgroup>`).join('');
-$('from').innerHTML = $('to').innerHTML = opts;
-$('fr').insertAdjacentHTML('beforeend', regions.map(r => `<option>${r}</option>`).join(''));
+COUNTRIES.sort((x,y) => x.name.localeCompare(y.name));
+$('from').innerHTML = $('to').innerHTML = COUNTRIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
 let saved = ''; try { saved = localStorage.getItem('toilet-travel') || ''; } catch {}
 const q = new URLSearchParams(location.search), ok = (...x) => x.find(i => byId[i]);
 $('from').value = ok(q.get('from'), saved.slice(0,2), 'PL'); $('to').value = ok(q.get('to'), saved.slice(2), 'GR');
@@ -189,11 +187,11 @@ $('pipeList').innerHTML = [[50,'50 mm','Greece, as repeated by travel sites. No 
 /* Table */
 function table(){
   const s = $('q').value.trim().toLowerCase(), cell = (c,k) => LABEL[k][c[k].v] + (c[k].sourced ? '' : '*');
-  const r = COUNTRIES.filter(c => c.name.toLowerCase().includes(s) && (!$('fr').value || c.region === $('fr').value) && (!$('fp').value || c.paper.v === $('fp').value) && (!$('ft').value || c.type.v === $('ft').value)).sort((a,b) => a.name.localeCompare(b.name));
+  const r = COUNTRIES.filter(c => c.name.toLowerCase().includes(s) && (!$('fp').value || c.paper.v === $('fp').value) && (!$('ft').value || c.type.v === $('ft').value));
   $('count').textContent = r.length ? `${r.length} ${r.length === 1 ? 'country' : 'countries'}. Choose one to compare it with home.` : 'No country matches. Clear a filter or try another spelling.';
   $('rows').innerHTML = r.map(c => `<tr><td><button type="button" data-id="${c.id}">${c.name}</button></td><td class="${c.paper.v}">${cell(c,'paper')}</td><td>${cell(c,'type')}</td>${['clean','supply','pay'].map(k => `<td class="w">${cell(c,k)}</td>`).join('')}</tr>`).join('');
 }
-$('q').oninput = $('fr').onchange = $('fp').onchange = $('ft').onchange = table;
+$('q').oninput = $('fp').onchange = $('ft').onchange = table;
 $('rows').onclick = e => { const id = e.target.dataset.id; if (!id) return; $('to').value = id; compare(); $('compare').scrollIntoView(); $('to').focus({preventScroll:true}); };
 $('srcList').innerHTML = Object.values(SOURCES).map(s => `<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
 $('photoList').innerHTML = Object.entries(PHOTOS).map(([k,p]) => `<li>${esc(p[2])}: <a href="${p[1]}">${esc(p[0])}</a></li>`).join('');
