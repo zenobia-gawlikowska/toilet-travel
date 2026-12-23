@@ -10,6 +10,10 @@ It also has photos and cut-away drawings of toilet types, and explains the speci
 
 Open `index.html` in a browser. There is no build step, server or database.
 
+## Language and theme
+
+The site is in English and Polish. All Polish text is in `pl.js`: English text is the key, Polish is the value. If you change an English sentence, change its key there too, or that sentence stays in English. `site.js` holds the language and dark mode switches.
+
 ## Correct or add a country
 
 All facts are in `data.js`. The comment at the top explains the format. A `?` after a value means it is general knowledge without a source.

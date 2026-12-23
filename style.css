@@ -9,8 +9,9 @@ h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.25;margin:0 
 p{margin:0 0 12px;max-width:68ch}a{color:inherit}.small{font-size:14px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .scroll{overflow-x:auto}
-nav.band{display:flex;gap:8px 22px;padding-block:6px;background:var(--floor);color:#fff;white-space:nowrap;align-items:center}
-nav b{flex:none;font:400 18px "Bowlby One",Impact,sans-serif}nav a{flex:none;line-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
+.top{display:flex;gap:4px 22px;padding-block:6px;background:var(--floor);color:#fff;white-space:nowrap;align-items:center}
+nav{display:flex;gap:22px;flex:1}.switches{display:flex;gap:8px;flex:none}.switches button{width:auto;background:none;color:#fff;border:1.5px solid #fff;min-height:44px;font-size:15px}.top :focus-visible{outline-color:#8fbcff}
+.top b{flex:none;font:400 18px "Bowlby One",Impact,sans-serif}nav a{flex:none;line-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
 .hero,.pink{background-color:var(--pink)}
 .hero{padding-bottom:0;background-image:linear-gradient(var(--grout) 3px,transparent 3px),linear-gradient(90deg,var(--grout) 3px,transparent 3px);background-size:64px 64px;border-bottom:30px solid var(--floor)}
 .pick{display:grid;grid-template-columns:auto 1fr auto auto 1fr;gap:10px 14px;align-items:center;background:var(--bg);padding:14px 18px;border:3px solid var(--floor);border-radius:14px}
@@ -47,9 +48,12 @@ td button{border:0;padding:0;min-height:44px;text-align:left;text-decoration:und
 .B{color:light-dark(#b01224,#ff9d9d);font-weight:700}
 summary{cursor:pointer;font-weight:700;line-height:44px}#srcList{columns:2;font-size:15px;padding-left:18px}#srcList li{break-inside:avoid;margin-bottom:6px;overflow-wrap:anywhere}
 footer.band{background:var(--floor);color:#fff;padding-block:26px}footer p{margin:0}
+html:lang(pl) :is(h1,h2){font-family:"Dela Gothic One",Impact,sans-serif;font-size:clamp(27px,4.4vw,46px)}html:lang(pl) h2{font-size:clamp(24px,3.2vw,35px)}
+@media(max-width:1280px){.top{flex-wrap:wrap}.top b{flex:1}.top nav{order:3;flex:1 0 100%}}
+@media(max-width:400px){.top{column-gap:10px}.top b{font-size:16px}.switches{gap:6px}.switches button{padding:0 9px;font-size:14px}}
 @media(max-width:900px){.kinds,.feature,#cfeat{grid-template-columns:1fr 1fr}.panel{grid-template-columns:1fr}.stand{grid-template-columns:1fr 1fr}.types{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
 @media(max-width:620px){.pick{grid-template-columns:auto 1fr}#swap{grid-column:2}.two,.stand,.types,.feature,#cfeat,#srcList,#photoList{grid-template-columns:1fr;columns:1}.filters{grid-template-columns:1fr 1fr}.filters div:first-child{grid-column:1/-1}.w{display:none}.hero{background-size:42px 42px}td,th{padding-inline:4px;font-size:15px}.scenes figcaption{font-size:16px}svg text{font-size:17px}}
-@media print{:root{color-scheme:light}nav,.pick,#types,#japan,#china,.kinds,#result>h3,#result>.small,#pipes,#countries,#sources,footer{display:none!important}.band{padding:12px 0}body{font-size:11pt}.changes li{break-inside:avoid;padding:8px 0}aside{border:1px solid}#print{display:none}}
+@media print{:root{color-scheme:light!important}.top,.pick,#types,#japan,#china,.kinds,#result>h3,#result>.small,#pipes,#countries,#sources,footer{display:none!important}.band{padding:12px 0}body{font-size:11pt}.changes li{break-inside:avoid;padding:8px 0}aside{border:1px solid}#print{display:none}}
 
 /* World map. The sheet stays white in both themes so the tested palette never changes. */
 nav [aria-current]{text-decoration:underline;text-underline-offset:5px}
@@ -64,4 +68,4 @@ nav [aria-current]{text-decoration:underline;text-underline-offset:5px}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px 48px;margin-bottom:22px}
 @media(max-width:900px){.info dl{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.info dl,.mapBar{grid-template-columns:1fr 1fr}.sheet{padding:10px}}
-@media print{.mapPage .band{display:block!important}.mapPage nav,.mapPage .mapBar{display:none!important}}
+@media print{.mapPage .band{display:block!important}.mapPage .top,.mapPage .mapBar{display:none!important}}

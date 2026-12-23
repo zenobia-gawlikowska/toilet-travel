@@ -1,6 +1,7 @@
 {
+setup();
 const $ = id => document.getElementById(id), byId = Object.fromEntries(COUNTRIES.map(c => [c.id, c]));
-const RULE = {
+const RULE = tr({
   paper:{
     B:['Put used paper in the bin, not the toilet','Paper can block the drain. Fold it, drop it in the bin beside the toilet and close the lid.'],
     M:['Check before you flush paper','It varies by building. If there is a bin beside the toilet or a sign on the wall, use the bin.'],
@@ -24,19 +25,19 @@ const RULE = {
     P:['Keep small change for the toilet','You often pay at the door, at a turnstile or to an attendant.'],
     S:['Some toilets charge','Keep a few coins, mainly for stations and busy places.'],
     F:['Most toilets are free','You rarely need coins.']}
-};
-const TOOL = {
+});
+const TOOL = tr({
   hose:['Try the hose gently first','Point it into the bowl and press softly to test the pressure. Aim from front to back.'],
   bucket:['Use the bucket and dipper','Scoop clean water to wash, then pour several scoops into the pan to flush. Refill it for the next person.'],
   bidet:['That second basin is a bidet','It is for washing after you use the toilet. Never flush or drop paper in it.'],
   washlet:['Find the stop button first','Electronic seats spray and dry. Stay seated until the spray has stopped.'],
   nozzle:['Find the tap for the built-in jet','A small pipe in the bowl sprays water when you open a tap beside you. Open it slowly.']
-};
-const uns = s => s ? '' : ' <span class="tag">Unsourced</span>';
+});
+const uns = s => s ? '' : ` <span class="tag">${T('Unsourced')}</span>`;
 
 const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-const photo = (k, cap = '') => { const p = PHOTOS[k]; return `<figure class="ph"><img src="photos/${k}.jpg" alt="${esc(p[2])}" loading="lazy"><figcaption>${cap ? cap + ' ' : ''}${p[3] ? p[3] + '. ' : ''}Photo: <a href="${p[1]}">${esc(p[0])}</a></figcaption></figure>`; };
-const OFTEN = {c:'Common',s:'Sometimes',r:'Mainly rural or remote'};
+const photo = (k, cap = '') => { const p = PHOTOS[k]; return `<figure class="ph"><img src="photos/${k}.jpg" alt="${esc(p[2])}" loading="lazy"><figcaption>${cap ? cap + ' ' : ''}${p[3] ? p[3] + '. ' : ''}${T('Photo')}: <a href="${p[1]}">${esc(p[0])}</a></figcaption></figure>`; };
+const OFTEN = tr({c:'Common',s:'Sometimes',r:'Mainly rural or remote'});
 
 /* Scene: what the cubicle looks like */
 function scene(c){
@@ -63,7 +64,7 @@ function scene(c){
   if (c.tool === 'washlet') o.push(`<rect x="300" y="108" width="82" height="46" rx="7" fill="var(--china)" ${E}/><circle cx="318" cy="131" r="8" fill="#c8152b"/><circle cx="341" cy="131" r="8" fill="var(--water)"/><circle cx="364" cy="131" r="8" fill="#f3aaa4"/>`);
   if (c.tool === 'bidet') o.push(`<path d="M${b==='F'?290:238} 226h72q0 32-22 40v26h-28v-26q-22-8-22-40z" transform="${two?'translate(16 0)':''}" fill="var(--china)" ${E}/>`);
   if (c.pay.v === 'P') o.push(`<rect x="300" y="30" width="82" height="46" rx="6" fill="var(--floor)"/><circle cx="341" cy="53" r="15" fill="#ffd24a"/><path d="M341 45v16" stroke="var(--edge)" stroke-width="4"/>`);
-  return `<svg viewBox="0 20 400 280" role="img" aria-label="${c.name}: ${LABEL.type[t].toLowerCase()} toilet, used paper: ${LABEL.paper[b].toLowerCase()}">${o.join('')}</svg>`;
+  return `<svg viewBox="0 20 400 280" role="img" aria-label="${T('{c}: {t} toilet, used paper: {p}', {c:c.name, t:LABEL.type[t].toLowerCase(), p:LABEL.paper[b].toLowerCase()})}">${o.join('')}</svg>`;
 }
 
 function compare(){
@@ -73,7 +74,7 @@ function compare(){
   const keys = Object.keys(RULE), diff = [], same = [];
   for (const k of keys) (a[k].v === b[k].v ? same : diff).push(k);
   const item = k => { const r = RULE[k][b[k].v];
-    return `<li><h3>${r[0]}${uns(b[k].sourced)}</h3><p>${r[1]}</p><p class="was">In ${a.name}: ${LABEL[k][a[k].v].toLowerCase()}${a[k].sourced?'':' (unsourced)'}</p></li>`; };
+    return `<li><h3>${r[0]}${uns(b[k].sourced)}</h3><p>${r[1]}</p><p class="was">${T('In {c}', {c:a.name})}: ${LABEL[k][a[k].v].toLowerCase()}${a[k].sourced?'':T(' (unsourced)')}</p></li>`; };
   let list = diff.map(item);
   if (b.tool && b.tool !== a.tool) { const r = TOOL[b.tool]; list.splice(diff.filter(k => ['paper','type','clean'].includes(k)).length, 0, `<li><h3>${r[0]}</h3><p>${r[1]}</p></li>`); }
   const n = list.length, pack = ['Hand sanitiser'];
@@ -84,29 +85,29 @@ function compare(){
   if (b.clean.v === 'P' && a.clean.v !== 'P') pack.push('A travel bidet or small water bottle');
   if (b.clean.v === 'W') pack.push('A small quick-dry towel');
   const p = PIPES[b.id], all = [...keys.map(k => b[k].sourced)], got = all.filter(Boolean).length;
-  const head = a === b ? `Toilets in ${b.name}` : n ? `${n} thing${n>1?'s':''} change${n>1?'':'s'} in ${b.name}` : `${b.name} works like home`;
+  const at = {c:b.name, n};
+  const head = a === b ? T('Toilets in {c}', at) : n ? T(plural(n, '{n} thing changes in {c}', '{n} things change in {c}', '{n} things change in {c} '), at) : T('{c} works like home', at);
   const sum = b.paper.v !== a.paper.v ? {B:'The big one: do not flush toilet paper.',M:'The big one: look for a bin before you flush paper.',F:'The big one: here, toilet paper goes down the toilet.'}[b.paper.v]
     : {B:'As at home, toilet paper goes in the bin.',M:'As at home, check for a bin before you flush paper.',F:'As at home, you can flush toilet paper.'}[b.paper.v];
-  $('result').innerHTML = `<h2>${head}</h2><p class="sum">${a === b ? 'Choose a different destination to compare. These are the local rules.' : sum}</p>
-  <h3>Toilets you may meet in ${b.name}</h3>
+  $('result').innerHTML = `<h2>${head}</h2><p class="sum">${T(a === b ? 'Choose a different destination to compare. These are the local rules.' : sum)}</p>
+  <h3>${T('Toilets you may meet in {c}', at)}</h3>
   <div class="kinds">${KINDS[b.id].split(' ').map(x => { const [k,o] = x.split(':'); return `<article>${photo(k)}<h4>${KIND_NAMES[k]}</h4><p>${OFTEN[o]}</p></article>`; }).join('')}</div>
-  <p class="small">Photos show each type of toilet. They were not all taken in ${b.name}. How common each type is comes partly from general knowledge.${b.id==='JP'?' <a href="#japan">See what the Japanese buttons do.</a>':b.id==='CN'?' <a href="#china">See what the Chinese buttons do.</a>':''}</p>
+  <p class="small">${T('Photos show each type of toilet. They were not all taken in {c}. How common each type is comes partly from general knowledge.', at)}${b.id==='JP'?` <a href="#japan">${T('See what the Japanese buttons do.')}</a>`:b.id==='CN'?` <a href="#china">${T('See what the Chinese buttons do.')}</a>`:''}</p>
   <div class="cols"><div>${n ? `<ol class="changes">${list.join('')}</ol>` : ''}
-    ${b.notes.length ? `<h3 style="margin-top:26px">Good to know in ${b.name}</h3><ul>${b.notes.map(x => `<li>${x.t}${uns(x.sourced)}</li>`).join('')}</ul>` : ''}
-    ${same.length ? `<h3 style="margin-top:26px">${a === b ? 'The local rules' : 'Same as home'}</h3><ul>${same.map(k => `<li>${RULE[k][b[k].v][0]}${uns(b[k].sourced)}</li>`).join('')}</ul>` : ''}</div>
-  <aside><h3>Pack</h3><ul>${pack.map(x => `<li>${x}</li>`).join('')}</ul>
-    <h3>Pipe size</h3><p>${p ? p.text[0].toUpperCase() + p.text.slice(1) + '.' : 'No reliable figure found.'}</p>
-    <h3>Evidence</h3><p>${got} of ${all.length} basics are sourced for ${b.name}.${got < 3 ? ' Treat this entry as a starting point.' : ''}</p>
+    ${b.notes.length ? `<h3 style="margin-top:26px">${T('Good to know in {c}', at)}</h3><ul>${b.notes.map(x => `<li>${x.t}${uns(x.sourced)}</li>`).join('')}</ul>` : ''}
+    ${same.length ? `<h3 style="margin-top:26px">${T(a === b ? 'The local rules' : 'Same as home')}</h3><ul>${same.map(k => `<li>${RULE[k][b[k].v][0]}${uns(b[k].sourced)}</li>`).join('')}</ul>` : ''}</div>
+  <aside><h3>${T('Pack')}</h3><ul>${pack.map(x => `<li>${T(x)}</li>`).join('')}</ul>
+    <h3>${T('Pipe size')}</h3><p>${p ? p.text[0].toUpperCase() + p.text.slice(1) + '.' : T('No reliable figure found.')}</p>
+    <h3>${T('Evidence')}</h3><p>${T('{n} of {m} basics are sourced for {c}.', {n:got, m:all.length, c:b.name})}${got < 3 ? ' ' + T('Treat this entry as a starting point.') : ''}</p>
     ${b.src.length ? `<ul class="small">${b.src.map(s => `<li><a href="${SOURCES[s][1]}">${SOURCES[s][0]}</a></li>`).join('')}</ul>` : ''}
-    <button type="button" id="print">Print this list</button></aside></div>`;
+    <button type="button" id="print">${T('Print this list')}</button></aside></div>`;
   if (window !== top) $('print').hidden = true; // print is blocked inside frames
   $('print').onclick = () => print();
   try { localStorage.setItem('toilet-travel', a.id + b.id); } catch {}
-  try { history.replaceState(null, '', `?from=${a.id}&to=${b.id}${location.hash}`); } catch {}
+  try { history.replaceState(null, '', `?from=${a.id}&to=${b.id}&lang=${LANG}${location.hash}`); } catch {}
 }
 
 /* Selects */
-COUNTRIES.sort((x,y) => x.name.localeCompare(y.name));
 $('from').innerHTML = $('to').innerHTML = COUNTRIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
 let saved = ''; try { saved = localStorage.getItem('toilet-travel') || ''; } catch {}
 const q = new URLSearchParams(location.search), ok = (...x) => x.find(i => byId[i]);
@@ -128,14 +129,14 @@ const TYPES = [
   ['Pit latrine','Rural areas and campsites. Nothing to flush. Take a torch, secure your phone and put the lid back.', `<path d="M0 74h200v76H0z" fill="#7b4a35"/><path d="M66 74h68v76H66z" fill="#261317"/><path d="M24 66h52v12H24zM124 66h52v12h-52z" ${C}/><path d="M40 66V14h120v52" fill="none" stroke="#7b4a35" stroke-width="7"/><path d="M28 18L100-2l72 20z" fill="#7b4a35"/>`],
   ['Vacuum','Planes, and many trains and ships. A loud suction flush with very little water. Close the lid first; paper only.', `<path d="M30 40h140v92H92q0-26-26-40-32-16-36-52z" fill="#dfe4ea" stroke="#261317" stroke-width="3"/><path d="M46 46h98q-6 44-42 50Q54 88 46 46z" ${H}/><path d="M102 92v20h98" fill="none" stroke="#261317" stroke-width="13"/><path d="M118 112h66m-10-7 10 7-10 7" fill="none" stroke="#fff" stroke-width="3"/><rect x="150" y="10" width="34" height="24" rx="5" ${C}/><circle cx="167" cy="22" r="6" fill="#1553b5"/>`]
 ];
-$('typeList').innerHTML = TYPES.map((t,i) => `<article>${photo(['washdown','siphonic','shelf','washlet','squat','pour','pit','vacuum'][i])}<svg viewBox="0 0 200 142" aria-hidden="true">${t[2]}</svg><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('');
+$('typeList').innerHTML = tr(TYPES).map((t,i) => `<article>${photo(['washdown','siphonic','shelf','washlet','squat','pour','pit','vacuum'][i])}<svg viewBox="0 0 200 142" aria-hidden="true">${t[2]}</svg><h3>${t[0]}</h3><p>${t[1]}</p></article>`).join('');
 
 $('signPhoto').innerHTML = photo('sign');
 
 /* Japan and China */
-const src = s => `<span class="small">Source: ${s.split(' ').map(k => `<a href="${SOURCES[k][1]}">${SOURCES[k][0]}</a>`).join('; ')}</span>`;
-const keys = (l, r) => r.map(k => `<div><b lang="${l}">${k[0]}</b><span><strong>${k[1]}</strong> ${k[2]}</span></div>`).join('');
-const feats = r => r.map(f => `<article>${f[3] ? photo(f[3]) : ''}<h3>${f[0]}</h3><p>${f[1]}</p>${f[2] ? src(f[2]) : '<span class="tag">Unsourced</span>'}</article>`).join('');
+const src = s => `<span class="small">${T('Source')}: ${s.split(' ').map(k => `<a href="${SOURCES[k][1]}">${SOURCES[k][0]}</a>`).join('; ')}</span>`;
+const keys = (l, r) => tr(r).map(k => `<div><b lang="${l}">${k[0]}</b><span><strong>${k[1]}</strong> ${k[2]}</span></div>`).join('');
+const feats = r => tr(r).map(f => `<article>${f[3] ? photo(f[3]) : ''}<h3>${f[0]}</h3><p>${f[1]}</p>${f[2] ? src(f[2]) : uns(false)}</article>`).join('');
 $('jpanel').innerHTML = photo('jpanel') + src('jpcoto jpfun jpmanners');
 $('jkeys').innerHTML = keys('ja', [
   ['止','Stop.','Ends the spray or dryer at once. Learn this one first.'],
@@ -176,14 +177,14 @@ $('cfeat').innerHTML = feats([
 ]);
 
 /* Pipes, drawn to scale with each other */
-$('pipeList').innerHTML = [[50,'50 mm','Greece, as repeated by travel sites. No plumbing source confirms it.',1],[75,'75 mm','3 inch: the smaller usual size in US homes.'],[100,'100 mm','4 inch: the larger US size, and the figure given for Australia.'],[110,'110 mm','The usual size in the UK and much of Europe, measured outside.']]
+$('pipeList').innerHTML = tr([[50,'50 mm','Greece, as repeated by travel sites. No plumbing source confirms it.',1],[75,'75 mm','3 inch: the smaller usual size in US homes.'],[100,'100 mm','4 inch: the larger US size, and the figure given for Australia.'],[110,'110 mm','The usual size in the UK and much of Europe, measured outside.']])
   .map(p => `<div><span class="ring${p[3]?' claim':''}" style="width:${p[0]*1.5}px;height:${p[0]*1.5}px"></span><b>${p[1]}</b>${p[2]}</div>`).join('');
 
 /* Table */
 function table(){
-  const s = $('q').value.trim().toLowerCase(), cell = (c,k) => LABEL[k][c[k].v] + (c[k].sourced ? '' : '*');
-  const r = COUNTRIES.filter(c => c.name.toLowerCase().includes(s) && (!$('fp').value || c.paper.v === $('fp').value) && (!$('ft').value || c.type.v === $('ft').value));
-  $('count').textContent = r.length ? `${r.length} ${r.length === 1 ? 'country' : 'countries'}. Choose one to compare it with home.` : 'No country matches. Clear a filter or try another spelling.';
+  const s = plain($('q').value.trim()), cell = (c,k) => LABEL[k][c[k].v] + (c[k].sourced ? '' : '*');
+  const r = COUNTRIES.filter(c => plain(c.name + ' ' + (c.en || '')).includes(s) && (!$('fp').value || c.paper.v === $('fp').value) && (!$('ft').value || c.type.v === $('ft').value));
+  $('count').textContent = r.length ? `${r.length} ${T(plural(r.length, 'country', 'countries', 'countries '))}. ${T('Choose one to compare it with home.')}` : T('No country matches. Clear a filter or try another spelling.');
   $('rows').innerHTML = r.map(c => `<tr><td><button type="button" data-id="${c.id}">${c.name}</button></td><td class="${c.paper.v}">${cell(c,'paper')}</td><td>${cell(c,'type')}</td>${['clean','supply','pay'].map(k => `<td class="w">${cell(c,k)}</td>`).join('')}</tr>`).join('');
 }
 $('q').oninput = $('fp').onchange = $('ft').onchange = table;

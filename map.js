@@ -1,14 +1,15 @@
 {
+setup();
 const $ = id => document.getElementById(id), byId = Object.fromEntries(COUNTRIES.map(c => [c.id, c]));
 /* Answers run from easiest to most preparation: light plain, middle striped, dark dotted. */
-const TOPICS = {
+const TOPICS = tr({
   paper:['Used toilet paper','Where can you flush the paper?',['F','M','B']],
   type:['Sit or squat','Where will you need to squat?',['S','X','Q']],
   clean:['Paper or water','Where do people wash with water?',['P','X','W']],
   supply:['Paper supplied','Where should you bring your own paper?',['Y','M','N']],
   seat:['Toilet seats','Where might the seat be missing?',['Y','N']],
   pay:['Cost','Where do you pay to go?',['F','S','P']]
-};
+});
 const level = (t, c) => { const o = TOPICS[t][2], i = o.indexOf(c[t].v); return o.length === 2 ? i * 2 : i; };
 const star = x => x.sourced ? '' : '*';
 const defs = (p, s) => `<defs><pattern patternTransform="scale(${s})" id="${p}1" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h5v5H0z" fill="#3d85c6"/><path d="M-1 6L6-1M-1 1l2-2M4 6l2-2" stroke="#fff" stroke-width="1"/></pattern>
@@ -16,11 +17,11 @@ const defs = (p, s) => `<defs><pattern patternTransform="scale(${s})" id="${p}1"
 /* "l" patterns follow the zoom; "k" ones belong to the legend. */
 const fill = (i, p = 'l') => i ? `url(#${p}${i})` : '#fbc531';
 
-$('map').innerHTML = `<svg id="svg" role="group" aria-label="World map. Use Tab to move between countries, or read the list below.">${defs('l', 1)}${defs('k', 1.5)}
+$('map').innerHTML = `<svg id="svg" role="group" aria-label="${T('World map. Use Tab to move between countries, or read the list below.')}">${defs('l', 1)}${defs('k', 1.5)}
   <path class="other" d="${OTHER_LAND}"/>${COUNTRIES.map(c => `<path class="land" data-id="${c.id}" tabindex="0" role="button" d="${SHAPES[c.id]}"/>`).join('')}
   ${COUNTRIES.filter(c => CENTRES[c.id][2] < 12).map(c => `<circle class="land dot" data-id="${c.id}" cx="${CENTRES[c.id][0]}" cy="${CENTRES[c.id][1]}"/>`).join('')}</svg>`;
 $('topic').innerHTML = Object.entries(TOPICS).map(([k,t]) => `<option value="${k}">${t[0]}</option>`).join('');
-$('view').innerHTML = Object.keys(VIEWS).map(v => `<option>${v}</option>`).join('');
+$('view').innerHTML = Object.keys(VIEWS).map(v => `<option value="${v}">${T(v)}</option>`).join('');
 const lands = [...document.querySelectorAll('.land')], svg = $('svg');
 let picked = '';
 
@@ -29,8 +30,8 @@ function draw(){
   $('title').textContent = title;
   for (const el of lands) { const c = byId[el.dataset.id]; el.style.fill = fill(level(t, c)); el.classList.toggle('dark', level(t, c) === 2); if (el.tabIndex === 0) el.setAttribute('aria-label', `${c.name}: ${LABEL[t][c[t].v]}`); }
   const li = (f, s, cls = '') => `<li><svg viewBox="0 0 34 22" aria-hidden="true"><rect class="${cls}" x="1" y="1" width="32" height="20" rx="4" style="fill:${f}"/></svg>${s}</li>`;
-  $('legend').innerHTML = order.map((v, i) => li(fill(order.length === 2 ? i * 2 : i, 'k'), LABEL[t][v])).join('') + li('#fff', 'Not in the guide', 'none');
-  $('list').innerHTML = order.map(v => { const r = COUNTRIES.filter(c => c[t].v === v).sort((a,b) => a.name.localeCompare(b.name));
+  $('legend').innerHTML = order.map((v, i) => li(fill(order.length === 2 ? i * 2 : i, 'k'), LABEL[t][v])).join('') + li('#fff', T('Not in the guide'), 'none');
+  $('list').innerHTML = order.map(v => { const r = COUNTRIES.filter(c => c[t].v === v);
     return `<div><h3>${LABEL[t][v]} (${r.length})</h3><p>${r.map(c => c.name + star(c[t])).join(', ')}</p></div>`; }).join('');
   info();
 }
@@ -44,8 +45,8 @@ function zoom(){
 function info(){
   const c = byId[picked], t = $('topic').value;
   lands.forEach(l => l.classList.toggle('on', l.dataset.id === picked));
-  $('info').innerHTML = !c ? '<p>Choose a country on the map to see its details.</p>'
-    : `<h2>${c.name}</h2><dl>${Object.keys(TOPICS).map(k => `<div${k === t ? ' class="now"' : ''}><dt>${TOPICS[k][0]}</dt><dd>${LABEL[k][c[k].v]}${star(c[k])}</dd></div>`).join('')}</dl><p><a href="index.html?to=${c.id}">Compare ${c.name} with home</a></p>`;
+  $('info').innerHTML = !c ? `<p>${T('Choose a country on the map to see its details.')}</p>`
+    : `<h2>${c.name}</h2><dl>${Object.keys(TOPICS).map(k => `<div${k === t ? ' class="now"' : ''}><dt>${TOPICS[k][0]}</dt><dd>${LABEL[k][c[k].v]}${star(c[k])}</dd></div>`).join('')}</dl><p><a href="index.html?to=${c.id}">${T('Compare {c} with home', {c:c.name})}</a></p>`;
 }
 const pick = e => { const id = e.target.dataset?.id; if (id) { picked = id; info(); } };
 svg.onclick = pick;
