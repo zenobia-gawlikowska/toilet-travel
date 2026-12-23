@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Toilet Travel</title>
+<meta name="claude:search" content="A traveller's guide to toilets around the world. Pick your home country and your destination to see what changes: flushing or binning paper, squat or sit, washing with water, fees and missing seats. Pink bathroom tiles, photos of toilet types, a guide to Japanese and Chinese toilet buttons, pipe sizes and a country table.">
+<meta name="description" content="Compare the toilets at home with the toilets where you're going, and get a list of precautions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3aaa4'/%3E%3Cpath d='M6 4h8v12h13q-1 8-8 9v4H9v-6q-3-3-3-7z' fill='%23fff' stroke='%23261317' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="band scroll" aria-label="Sections"><b>Toilet Travel</b><a href="#compare">Compare</a><a href="#types">Toilet types</a><a href="#japan">Japan</a><a href="#china">China</a><a href="#pipes">Pipes</a><a href="#countries">All countries</a><a href="#sources">Sources</a></nav>
+
+<header class="band hero" id="compare">
+  <h1>Know the toilet before you go</h1>
+  <form id="pick" class="pick">
+    <label for="from">Home</label><select id="from"></select>
+    <button type="button" id="swap">Swap</button>
+    <label for="to">Going to</label><select id="to"></select>
+  </form>
+  <div class="scenes"><figure><div id="sceneA"></div><figcaption id="capA"></figcaption></figure><figure><div id="sceneB"></div><figcaption id="capB"></figcaption></figure></div>
+</header>
+
+<main>
+<section class="band white" id="result" aria-live="polite"><noscript>This guide needs JavaScript to compare countries.</noscript></section>
+
+<section class="band pink" id="types">
+  <h2>Eight toilets you will meet</h2>
+  <div class="types" id="typeList"></div>
+  <div class="stand">
+    <div id="signPhoto"></div>
+    <div><h3>Can I stand on it?</h3>
+      <p><strong>On a squat toilet, yes.</strong> Put your feet on the ridged footrests, face the hood, and stay close to the front. Empty your back pockets first.</p>
+      <p><strong>On a sit-down toilet, never.</strong> The seat can slip or snap and the ceramic can break under you, leaving sharp edges. If the seat is dirty, wipe it, line it with paper or hover.</p></div>
+    <div><h3>What never goes down</h3>
+      <p>Wet wipes (including "flushable" ones), pads, tampons, nappies, cotton buds, kitchen roll and tissues. <a href="https://www.gov.uk/government/news/producers-urged-to-address-flushable-wet-wipes-labelling">UK government material</a> links wipes to 94% of sewer blockages.</p>
+      <p>Where paper goes in the bin, fold it, close the lid, and carry a small bag in case there is no bin.</p></div>
+  </div>
+</section>
+
+<section class="band white" id="japan">
+  <h2>Japan: the toilet with a control panel</h2>
+  <div class="panel"><div id="jpanel"></div>
+    <div><p class="sum">These are the buttons on the panel in the photo. Makers arrange them differently, but the words stay the same.</p><div class="keys" id="jkeys"></div></div></div>
+  <div class="feature" id="jfeat"></div>
+</section>
+<section class="band pink" id="china">
+  <h2>China: from squat toilets to voice control</h2>
+  <div class="panel"><div id="cphoto"></div>
+    <div><p class="sum">Most public toilets are squat toilets. Newer hotels and homes may have a smart toilet with these labels.</p><div class="keys" id="ckeys"></div></div></div>
+  <div class="feature" id="cfeat"></div>
+</section>
+
+<section class="band blue" id="pipes">
+  <h2>A wider pipe is only part of the answer</h2>
+  <div class="pipes" id="pipeList"></div>
+  <div class="two">
+    <p>"The pipes are too narrow" is the usual reason for the bin. But in US laboratory tests, the amount of water in the flush, the slope of the drain and the strength of the wet paper all had a large effect on how far waste travelled. Strong paper travelled less far.</p>
+    <p>So a wide pipe can still block with a weak flush, a flat drain, a septic tank or thick paper. Old buildings also keep old pipes. The sign on the wall beats any national rule. Without a sign, a bin beside the toilet is your clue.</p>
+  </div>
+</section>
+
+<section class="band white" id="countries">
+  <h2>Every country in the guide</h2>
+  <div class="filters">
+    <div><label for="q">Search</label><input id="q" type="search" placeholder="Country name"></div>
+    <div><label for="fr">Region</label><select id="fr"><option value="">All regions</option></select></div>
+    <div><label for="fp">Used paper</label><select id="fp"><option value="">Any</option><option value="F">Flush it</option><option value="M">Depends</option><option value="B">Bin it</option></select></div>
+    <div><label for="ft">Toilet</label><select id="ft"><option value="">Any</option><option value="S">Sit-down</option><option value="X">Both kinds</option><option value="Q">Mostly squat</option></select></div>
+  </div>
+  <p id="count" role="status"></p>
+  <table><thead><tr><th>Country</th><th>Used paper</th><th>Toilet</th><th class="w">Cleaning</th><th class="w">Paper supplied</th><th class="w">Cost</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="small">* General knowledge. No source was found for this value.</p>
+</section>
+
+<section class="band pink" id="sources">
+  <h2>How far to trust this</h2>
+  <div class="two">
+    <p>The guide was compiled in December 2026 from search extracts of the pages below. Most are travel sites, blogs and forums, and some are years old. Conditions vary more between a hotel and a bus station than between two countries.</p>
+    <p>Anything marked "unsourced" is general knowledge that still needs checking. In total, 3.4 billion people had no safely managed sanitation in 2024, according to WHO and UNICEF, so in many places a local toilet is a privilege.</p>
+  </div>
+  <details><summary>Show photo credits</summary><p class="small">All photos are licensed under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. They were resized, and some were cropped.</p><ul id="photoList"></ul></details>
+  <details><summary>Show all sources</summary><ul id="srcList"></ul></details>
+</section>
+</main>
+<footer class="band"><p>Spotted a mistake? <a href="https://github.com/zenobia-gawlikowska/toilet-travel/blob/HEAD/data.js">Every fact is in one file on GitHub.</a></p></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
