@@ -72,6 +72,8 @@ function compare(){
   const a = byId[$('from').value], b = byId[$('to').value];
   $('sceneA').innerHTML = scene(a); $('sceneB').innerHTML = scene(b);
   $('capA').textContent = a.name + ': ' + LABEL.paper[a.paper.v].toLowerCase(); $('capB').textContent = b.name + ': ' + LABEL.paper[b.paper.v].toLowerCase();
+  // Sections about one country show only when it is the destination.
+  for (const el of document.querySelectorAll('[data-only]')) el.hidden = el.dataset.only !== b.id;
   const keys = Object.keys(RULE), diff = [], same = [];
   for (const k of keys) (a[k].v === b[k].v ? same : diff).push(k);
   const item = k => { const r = RULE[k][b[k].v];
@@ -114,7 +116,7 @@ function compare(){
 $('from').innerHTML = $('to').innerHTML = COUNTRIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
 let saved = ''; try { saved = localStorage.getItem('toilet-travel') || ''; } catch {}
 const q = new URLSearchParams(location.search), ok = (...x) => x.find(i => byId[i]);
-$('from').value = ok(q.get('from'), saved.slice(0,2), 'PL'); $('to').value = ok(q.get('to'), saved.slice(2), 'GR');
+$('from').value = ok(q.get('from'), saved.slice(0,2), 'PL'); $('to').value = ok(q.get('to'), {'#japan':'JP','#china':'CN'}[location.hash], saved.slice(2), 'GR');
 $('from').onchange = $('to').onchange = compare; $('pick').onsubmit = e => e.preventDefault();
 $('swap').onclick = () => { const f = $('from').value; $('from').value = $('to').value; $('to').value = f; compare(); };
 

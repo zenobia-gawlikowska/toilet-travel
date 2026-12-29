@@ -132,7 +132,7 @@ const PL = {
 
 const PL_PAGE = {
 skip:'Przejdź do treści',skipMap:'Pomiń mapę i przejdź do listy',caption:'Zwyczaje toaletowe w poszczególnych krajach',
-navCompare:'Porównaj',navMap:'Mapa świata',navTypes:'Rodzaje toalet',navJapan:'Japonia',navChina:'Chiny',navPipes:'Rury',navAll:'Wszystkie kraje',navSources:'Źródła',
+navCompare:'Porównaj',navMap:'Mapa świata',navTypes:'Rodzaje toalet',navPipes:'Rury',navAll:'Wszystkie kraje',navSources:'Źródła',
 h1:'Poznaj toaletę, zanim wyjedziesz',from:'Twój kraj',swap:'Zamień',to:'Cel podróży',
 types:'Osiem toalet, które możesz spotkać',stand:'Czy mogę na niej stanąć?',standYes:'<strong>Na kucanej: tak.</strong> Postaw stopy na karbowanych podstawkach, twarzą do osłony, i trzymaj się blisko przodu. Najpierw opróżnij tylne kieszenie.',
 standNo:'<strong>Na siedzącej: nigdy.</strong> Deska może się zsunąć lub pęknąć, a ceramika może się pod tobą rozbić i zostawić ostre krawędzie. Jeśli deska jest brudna, wytrzyj ją, wyłóż papierem albo nie siadaj do końca.',

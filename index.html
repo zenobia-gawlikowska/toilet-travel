@@ -13,7 +13,7 @@
 <script src="site.js"></script>
 </head>
 <body>
-<header class="band top"><a class="skip" href="#main" data-t="skip">Skip to main content</a><b lang="en">Toilet Travel</b><nav class="scroll" aria-label="Sections"><a data-t="navCompare" href="#compare">Compare</a><a data-t="navMap" href="map.html">World map</a><a data-t="navTypes" href="#types">Toilet types</a><a data-t="navJapan" href="#japan">Japan</a><a data-t="navChina" href="#china">China</a><a data-t="navPipes" href="#pipes">Pipes</a><a data-t="navAll" href="#countries">All countries</a><a data-t="navSources" href="#sources">Sources</a></nav><div class="switches"><button type="button" id="lang">Polski</button><button type="button" id="theme">Dark mode</button></div></header>
+<header class="band top"><a class="skip" href="#main" data-t="skip">Skip to main content</a><b lang="en">Toilet Travel</b><nav class="scroll" aria-label="Sections"><a data-t="navCompare" href="#compare">Compare</a><a data-t="navMap" href="map.html">World map</a><a data-t="navTypes" href="#types">Toilet types</a><a data-t="navPipes" href="#pipes">Pipes</a><a data-t="navAll" href="#countries">All countries</a><a data-t="navSources" href="#sources">Sources</a></nav><div class="switches"><button type="button" id="lang">Polski</button><button type="button" id="theme">Dark mode</button></div></header>
 
 <main id="main" tabindex="-1">
 <div class="band hero" id="compare">
@@ -42,13 +42,13 @@
   </div>
 </section>
 
-<section class="band white" id="japan">
+<section class="band white" id="japan" data-only="JP" hidden>
   <h2 data-t="japan">Japan: the toilet with a control panel</h2>
   <div class="panel"><div id="jpanel"></div>
     <div><p data-t="japanP" class="sum">These are the buttons on the panel in the photo. Makers arrange them differently, but the words stay the same.</p><dl class="keys" id="jkeys"></dl></div></div>
   <div class="feature" id="jfeat"></div>
 </section>
-<section class="band pink" id="china">
+<section class="band white" id="china" data-only="CN" hidden>
   <h2 data-t="china">China: from squat toilets to voice control</h2>
   <div class="panel"><div id="cphoto"></div>
     <div><p data-t="chinaP" class="sum">Most public toilets are squat toilets. Newer hotels and homes may have a smart toilet with these labels.</p><dl class="keys" id="ckeys"></dl></div></div>
