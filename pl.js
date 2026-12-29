@@ -167,6 +167,7 @@ const PL = {
 "Clean toilets are hard to find on the road. Use malls, hotels and petrol stations.":"W trasie trudno o czystą toaletę. Korzystaj z centrów handlowych, hoteli i stacji benzynowych.",
 "Some beach toilets have no running water. Carry sanitiser.":"W niektórych toaletach przy plażach nie ma bieżącej wody. Noś żel do dezynfekcji.",
 "Newer hotels and flats in Panama City may let you flush. Look for a sign.":"W nowszych hotelach i mieszkaniach w mieście Panama papier czasem można wrzucić do toalety. Szukaj tabliczki.",
+"Airports and bus stations often charge a small fee.":"Na lotniskach i dworcach autobusowych często pobierana jest niewielka opłata.",
 "A small bin with a lid beside the toilet means paper goes there.":"Mały kosz z pokrywą obok toalety oznacza, że papier wrzuca się właśnie tam.",
 "Keep 20 to 50 peso coins for public toilets.":"Miej 20–50 pesos w monetach na toalety publiczne."
 };

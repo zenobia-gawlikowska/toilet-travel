@@ -182,6 +182,8 @@ const SOURCES = {
   dorustic:["Rustic Pathways: Dominican Republic FAQ","https://rusticpathways.com/dominican-republic-travel-faq"],
   dotinker:["The Travel Tinker: Dominican Republic tips","https://thetraveltinker.com/caribbean/dominican-republic-travel-tips/"],
   paexpat:["Expat Exchange: Flushing toilet paper in Panama","https://www.expatexchange.com/thread/270/3463221/Panama/Expats-Living-in-Panama/Flushing-toilet-paper"],
+  pawiki:["Wikipedia user draft: Public toilets in Panama","https://en.wikipedia.org/wiki/User:JustinePorto/Public_toilets_in_Panama"],
+  cawiki:["Wikipedia user draft: Public toilets in Canada","https://en.wikipedia.org/wiki/User:JustinePorto/Public_toilets_in_Canada"],
   muwiki:["Wikipedia user draft: Public toilets in Mauritius","https://en.wikipedia.org/wiki/User:JustinePorto/Public_toilets_in_Mauritius"],
   mubeach:["Airial: Le Morne public beach","https://airial.travel/attractions/mauritius/le-morne-brabant/le-morne-public-beach-fwkfbWPA"],
   muhotel:["Pickyourtrail: Mauritius guide","https://mrudestinationguide.apps.pickyourtrail.com/operations.html"],
@@ -267,7 +269,7 @@ const COUNTRIES = [
 ['MU','Mauritius','Africa','M?','X','X','N','Y?','F','','muwiki muhotel mubeach muhop','Some beach toilets have no running water. Carry sanitiser.|We found no clear rule on flushing paper. If there is a bin, use it.'],
 // Americas
 ['US','United States','Americas','F','S','P','Y?','Y?','F','','dn usepa wsquat usbidet uspay','~The water level in the bowl is high. It is not blocked.|~Cubicle doors often have wide gaps.|Pay toilets almost disappeared by 1980, but free public ones are scarce too. Try shops and cafés.'],
-['CA','Canada','Americas','F','S','P?','Y?','Y?','F','','cametro wsquat cavan cacbc','Free public toilets are scarce. People rely on shops, cafés and libraries.'],
+['CA','Canada','Americas','F','S','P?','Y','Y?','F','','cametro wsquat cavan cacbc cawiki','Free public toilets are scarce. People rely on shops, cafés and libraries.'],
 ['MX','Mexico','Americas','B','S?','P?','M','N','P','','mxoax cap upworthy','Public toilets usually have no seat.|Big resorts may let you flush. Look for a sign.'],
 ['CR','Costa Rica','Americas','B','S?','P?','M?','Y?','F?','','crfod crq','Smaller places run on delicate septic tanks. Parts of the capital cope with paper.'],
 ['CO','Colombia','Americas','B','S?','P?','N','N?','P','','codir','Public toilets are scarce, so use malls, restaurants and stations.|Bus stations may sell you the paper.'],
@@ -278,7 +280,7 @@ const COUNTRIES = [
 ['AR','Argentina','Americas','M','S?','X?','M','Y?','F?','bidet','where patagonia','Buenos Aires and most of Patagonia are usually fine for flushing. Elsewhere, look for a bin.'],
 ['CL','Chile','Americas','M','S?','P?','M','Y?','S?','','where patagonia','Much of the country can flush, but some hotels and mountain huts are bin-only.'],
 ['CU','Cuba','Americas','B','S?','P?','M?','N?','S?','','where','Only big international hotels are likely to cope with paper.'],
-['PA','Panama','Americas','B','S?','P?','M?','Y?','F?','','paexpat','~Newer hotels and flats in Panama City may let you flush. Look for a sign.'],
+['PA','Panama','Americas','B','S','P?','M','Y?','S','','paexpat pawiki','Airports and bus stations often charge a small fee.|~Newer hotels and flats in Panama City may let you flush. Look for a sign.'],
 ['DO','Dominican Republic','Americas','B','S','P?','M?','Y?','S','','dopunta dorustic dotinker','A small bin with a lid beside the toilet means paper goes there.|Keep 20 to 50 peso coins for public toilets.'],
 // Oceania
 ['AU','Australia','Oceania','F','S','P?','Y?','Y?','F?','','auscomp shun ausyd wsquat aumap','Remote areas use waterless composting toilets: nothing goes in except waste and paper.|~In the outback, look under the seat for spiders.|The government’s National Public Toilet Map lists more than 23,000 toilets, with opening times.'],
