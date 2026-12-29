@@ -33,7 +33,7 @@ function setup(){
     for (const el of document.querySelectorAll('nav[aria-label]')) el.setAttribute('aria-label', T('Sections'));
     document.title = T(document.title);
     const names = new Intl.DisplayNames('pl', {type:'region'});
-    for (const c of COUNTRIES) { c.en = c.name; c.name = c.id === 'ZA' ? 'RPA' : names.of(c.id); for (const n of c.notes) n.t = T(n.t); }
+    for (const c of COUNTRIES) { c.en = c.name; c.name = {ZA:'RPA', HK:'Hongkong'}[c.id] || names.of(c.id); for (const n of c.notes) n.t = T(n.t); }
     Object.assign(LABEL, tr(LABEL)); Object.assign(KIND_NAMES, tr(KIND_NAMES));
     for (const p of Object.values(PHOTOS)) { p[2] = T(p[2]); if (p[3]) p[3] = T(p[3]); }
     for (const p of Object.values(PIPES)) p.text = T(p.text);
