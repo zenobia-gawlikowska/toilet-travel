@@ -66,6 +66,20 @@ function scene(c){
   return `<svg viewBox="0 20 400 280" role="img" aria-label="${T('{c}: {t} toilet, used paper: {p}', {c:c.name, t:LABEL.type[t].toLowerCase(), p:LABEL.paper[b].toLowerCase()})}">${o.join('')}</svg>`;
 }
 
+/* Door signs: figures unless the country uses other shapes or colours. */
+const SYM = {
+  man:'<circle cx="20" cy="7" r="5"/><path d="M12 14h16v13h-3v12h-4V28h-2v11h-4V27h-3z"/>', woman:'<circle cx="20" cy="7" r="5"/><path d="M15 14h10l7 16h-6v9h-4v-9h-4v9h-4v-9H8z"/>',
+  down:'<path d="M4 7h32L20 35z"/>', up:'<path d="M4 34h32L20 6z"/>', circle:'<circle cx="20" cy="20" r="15"/>',
+  sun:'<circle cx="20" cy="20" r="8"/><path d="M20 3v7M20 30v7M3 20h7M30 20h7M8 8l5 5M27 27l5 5M32 8l-5 5M13 27l-5 5" stroke="currentColor" stroke-width="3"/>', moon:'<path d="M26 5a16 16 0 1 0 8 25A14 14 0 0 1 26 5z"/>'
+};
+const sym = (k, woman) => { const c = {blue:'#1553b5', red:'#b01224'}[k], s = c || !k ? (woman ? 'woman' : 'man') : k; return `<svg class="door${c ? ' tint' : ''}" viewBox="0 0 40 42" aria-hidden="true"${c ? ` style="color:${c}"` : ''}><g fill="currentColor">${SYM[s]}</g></svg>`; };
+function doors(c){
+  const [words, , s, notes] = DOORS[c.id], pair = s.split(' ');
+  const side = i => words.split('|').map(w => { const [, l, m, f] = w.match(/^(\S+) (.+)\/(.+)$/); return `<bdi lang="${l}">${[m, f][i]}</bdi>`; }).join('<br>');
+  return `<h3 style="margin-top:26px">${T('Which door is yours?')}</h3><dl class="doors">${['Men', 'Women'].map((n, i) => `<div>${sym(pair[i] || '', i)}<dt>${T(n)}</dt><dd>${side(i)}</dd></div>`).join('')}</dl>
+    ${notes ? `<ul>${notes.split('|').map(n => `<li>${T(n)}</li>`).join('')}</ul>` : ''}<p class="small"><a href="#signs">${T('Signs that confuse travellers')}</a></p>`;
+}
+
 let ready = false; // the short summary is announced on changes, not on page load
 function compare(){
   const a = byId[$('from').value], b = byId[$('to').value];
@@ -96,12 +110,13 @@ function compare(){
   <div class="kinds">${KINDS[b.id].split(' ').map(x => { const [k,o] = x.split(':'); return `<article>${photo(k)}<h4>${KIND_NAMES[k]}</h4><p>${OFTEN[o]}</p></article>`; }).join('')}</div>
   <p class="small">${T('Photos show each type of toilet. They were not all taken in {c}. How common each type is comes partly from general knowledge.', at)}${b.id==='JP'?` <a href="#japan">${T('See what the Japanese buttons do.')}</a>`:b.id==='CN'?` <a href="#china">${T('See what the Chinese buttons do.')}</a>`:''}</p>
   <div class="cols"><div>${n ? `<ol class="changes" role="list">${list.join('')}</ol>` : ''}
+    ${doors(b)}
     ${b.notes.length ? `<h3 style="margin-top:26px">${T('Good to know in {c}', at)}</h3><ul>${b.notes.map(x => `<li>${x.t}</li>`).join('')}</ul>` : ''}
     ${same.length ? `<h3 style="margin-top:26px">${T(a === b ? 'The local rules' : 'Same as home')}</h3><ul>${same.map(k => `<li>${RULE[k][b[k].v][0]}</li>`).join('')}</ul>` : ''}</div>
   <aside><h3>${T('Pack')}</h3><ul>${pack.map(x => `<li>${T(x)}</li>`).join('')}</ul>
     <h3>${T('Pipe size')}</h3><p>${p ? p.text[0].toUpperCase() + p.text.slice(1) + '.' : T('No reliable figure found.')}</p>
     <h3>${T('Evidence')}</h3><p>${T('{n} of {m} basics are sourced for {c}.', {n:got, m:all.length, c:b.name})}${got < 3 ? ' ' + T('Treat this entry as a starting point.') : ''}</p>
-    ${b.src.length ? `<ul class="small">${b.src.map(s => `<li>${cite(s)}</li>`).join('')}</ul>` : ''}
+    ${b.src.length ? `<ul class="small">${[...new Set([...b.src, ...DOORS[b.id][1].split(' ').filter(Boolean)])].map(s => `<li>${cite(s)}</li>`).join('')}</ul>` : ''}
     <button type="button" id="print">${T('Print this list')}</button></aside></div>`;
   if (ready) $('said').textContent = `${head}. ${T(a === b ? 'Choose a different destination to compare. These are the local rules.' : sum)}`;
   ready = true;
@@ -118,6 +133,15 @@ const q = new URLSearchParams(location.search), ok = (...x) => x.find(i => byId[
 $('from').value = ok(q.get('from'), saved.slice(0,2), 'PL'); $('to').value = ok(q.get('to'), {'#japan':'JP','#china':'CN'}[location.hash], saved.slice(2), 'GR');
 $('from').onchange = $('to').onchange = compare; $('pick').onsubmit = e => e.preventDefault();
 $('swap').onclick = () => { const f = $('from').value; $('from').value = $('to').value; $('to').value = f; compare(); };
+
+/* Signs: [where, men, women]. A value in SYM or a colour is drawn; anything else is a letter. */
+const SIGNS = [
+  ['Most of the world','man','woman'],['Japan and South Korea','blue','red'],['Poland','down','circle'],['Lithuania and Estonia','down','up'],['California','up','circle'],['Mexico, sometimes','sun','moon'],
+  ['Spanish','H, C','M, D, S'],['Irish','F','M'],['Lithuanian','V','M'],['Hungarian','F','N'],['Finnish and Estonian','M','N'],['French','H','F'],['German, Dutch and Scandinavian languages','H','D'],['Russian and Bulgarian','М','Ж']
+];
+const SIGN_NAME = tr({man:'figure in trousers',woman:'figure in a skirt',blue:'blue',red:'red',down:'triangle pointing down',up:'triangle pointing up',circle:'circle',sun:'sun',moon:'moon'});
+const signCell = (v, w) => SIGN_NAME[v] ? `${sym(['man','woman'].includes(v) ? '' : v, w)}<span>${SIGN_NAME[v]}</span>` : `<b class="letter">${v}</b>`;
+$('signRows').innerHTML = SIGNS.map(([p, m, w]) => `<tr><th scope="row">${T(p)}</th><td>${signCell(m, 0)}</td><td>${signCell(w, 1)}</td></tr>`).join('');
 
 /* Toilet types: side cut-aways */
 const W = 'fill="var(--water)"', C = 'fill="#fff" stroke="#261317" stroke-width="3" stroke-linejoin="round"', H = 'fill="#8d6b70"';
