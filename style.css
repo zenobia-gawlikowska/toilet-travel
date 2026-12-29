@@ -28,7 +28,6 @@ svg{display:block;width:100%;height:auto}svg text{font:700 14px Figtree,system-u
 .cols{display:grid;grid-template-columns:3fr 2fr;gap:clamp(28px,5vw,72px);align-items:start}
 .changes{list-style:none;margin:0;padding:0}.changes li{border-top:2px solid var(--ink);padding:16px 0}
 .changes p{margin:0}.was{color:light-dark(#6b5054,#cfb0b3);font-size:15px}
-.tag{font-size:13px;font-weight:600;border:1.5px solid currentColor;border-radius:99px;padding:1px 8px;white-space:nowrap;margin-left:6px;display:inline-block}
 aside{background:var(--pink);border-radius:14px;padding:22px 24px}aside ul{margin:0 0 18px;padding-left:20px}aside li{margin-bottom:5px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(24px,5vw,72px);margin-top:34px}
 .types{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px}

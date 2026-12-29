@@ -33,7 +33,6 @@ const TOOL = tr({
   washlet:['Find the stop button first','Electronic seats spray and dry. Stay seated until the spray has stopped.'],
   nozzle:['Find the tap for the built-in jet','A small pipe in the bowl sprays water when you open a tap beside you. Open it slowly.']
 });
-const uns = s => s ? '' : ` <span class="tag">${T('Unsourced')}</span>`;
 
 const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const photo = (k, cap = '') => { const p = PHOTOS[k]; return `<figure class="ph"><img src="photos/${k}.jpg" alt="${esc(p[2])}" loading="lazy"><figcaption>${cap ? cap + ' ' : ''}${p[3] ? p[3] + '. ' : ''}${T('Photo')}: <a href="${p[1]}">${esc(p[0])}</a></figcaption></figure>`; };
@@ -77,7 +76,7 @@ function compare(){
   const keys = Object.keys(RULE), diff = [], same = [];
   for (const k of keys) (a[k].v === b[k].v ? same : diff).push(k);
   const item = k => { const r = RULE[k][b[k].v];
-    return `<li><h3>${r[0]}${uns(b[k].sourced)}</h3><p>${r[1]}</p><p class="was">${T('In {c}', {c:a.name})}: ${LABEL[k][a[k].v].toLowerCase()}${a[k].sourced?'':T(' (unsourced)')}</p></li>`; };
+    return `<li><h3>${r[0]}</h3><p>${r[1]}</p><p class="was">${T('In {c}', {c:a.name})}: ${LABEL[k][a[k].v].toLowerCase()}</p></li>`; };
   let list = diff.map(item);
   if (b.tool && b.tool !== a.tool) { const r = TOOL[b.tool]; list.splice(diff.filter(k => ['paper','type','clean'].includes(k)).length, 0, `<li><h3>${r[0]}</h3><p>${r[1]}</p></li>`); }
   const n = list.length, pack = ['Hand sanitiser'];
@@ -97,8 +96,8 @@ function compare(){
   <div class="kinds">${KINDS[b.id].split(' ').map(x => { const [k,o] = x.split(':'); return `<article>${photo(k)}<h4>${KIND_NAMES[k]}</h4><p>${OFTEN[o]}</p></article>`; }).join('')}</div>
   <p class="small">${T('Photos show each type of toilet. They were not all taken in {c}. How common each type is comes partly from general knowledge.', at)}${b.id==='JP'?` <a href="#japan">${T('See what the Japanese buttons do.')}</a>`:b.id==='CN'?` <a href="#china">${T('See what the Chinese buttons do.')}</a>`:''}</p>
   <div class="cols"><div>${n ? `<ol class="changes" role="list">${list.join('')}</ol>` : ''}
-    ${b.notes.length ? `<h3 style="margin-top:26px">${T('Good to know in {c}', at)}</h3><ul>${b.notes.map(x => `<li>${x.t}${uns(x.sourced)}</li>`).join('')}</ul>` : ''}
-    ${same.length ? `<h3 style="margin-top:26px">${T(a === b ? 'The local rules' : 'Same as home')}</h3><ul>${same.map(k => `<li>${RULE[k][b[k].v][0]}${uns(b[k].sourced)}</li>`).join('')}</ul>` : ''}</div>
+    ${b.notes.length ? `<h3 style="margin-top:26px">${T('Good to know in {c}', at)}</h3><ul>${b.notes.map(x => `<li>${x.t}</li>`).join('')}</ul>` : ''}
+    ${same.length ? `<h3 style="margin-top:26px">${T(a === b ? 'The local rules' : 'Same as home')}</h3><ul>${same.map(k => `<li>${RULE[k][b[k].v][0]}</li>`).join('')}</ul>` : ''}</div>
   <aside><h3>${T('Pack')}</h3><ul>${pack.map(x => `<li>${T(x)}</li>`).join('')}</ul>
     <h3>${T('Pipe size')}</h3><p>${p ? p.text[0].toUpperCase() + p.text.slice(1) + '.' : T('No reliable figure found.')}</p>
     <h3>${T('Evidence')}</h3><p>${T('{n} of {m} basics are sourced for {c}.', {n:got, m:all.length, c:b.name})}${got < 3 ? ' ' + T('Treat this entry as a starting point.') : ''}</p>
@@ -141,7 +140,7 @@ $('signPhoto').innerHTML = photo('sign');
 /* Japan and China */
 const src = s => `<span class="small">${T('Source')}: ${s.split(' ').map(k => cite(k)).join('; ')}</span>`;
 const keys = (l, r) => tr(r).map(k => `<div><dt lang="${l}">${k[0]}</dt><dd><strong>${k[1]}</strong> ${k[2].replace(/[\u3040-\u30ff\u4e00-\u9fff]+/g, `<span lang="${l}">$&</span>`)}</dd></div>`).join('');
-const feats = r => tr(r).map(f => `<article>${f[3] ? photo(f[3]) : ''}<h3>${f[0]}</h3><p>${f[1]}</p>${f[2] ? src(f[2]) : uns(false)}</article>`).join('');
+const feats = r => tr(r).map(f => `<article>${f[3] ? photo(f[3]) : ''}<h3>${f[0]}</h3><p>${f[1]}</p>${f[2] ? src(f[2]) : ''}</article>`).join('');
 $('jpanel').innerHTML = photo('jpanel') + src('jpcoto jpfun jpmanners');
 $('jkeys').innerHTML = keys('ja', [
   ['止','Stop.','Ends the spray or dryer at once. Learn this one first.'],
